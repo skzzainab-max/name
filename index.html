@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Votre nom] – Portfolio</title>
+<meta name="description" content="Portfolio de [Votre nom] : parcours professionnel et réalisations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  COMMENT MODIFIER CETTE PAGE
+  Cherchez les textes entre crochets, comme [Votre nom], et remplacez-les par les vôtres.
+  Chaque zone à changer est repérée par un commentaire « À MODIFIER ».
+-->
+<style>
+:root{
+  --paper:#DDE3D5; --ink:#2B1B2E; --cobalt:#2F3BDB; --blush:#F1B9A8; --butter:#F2D45C; --white:#F7F8F3;
+  --serif:'Young Serif',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif; --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* barre du haut */
+header{display:flex;justify-content:space-between;align-items:baseline;padding:1.6rem 0}
+header .mark{font-family:var(--serif);font-size:1.15rem;text-decoration:none}
+header nav{display:flex;gap:1.6rem;font-weight:500}
+header nav a{text-decoration:none;border-bottom:2px solid transparent}
+header nav a:hover{border-color:var(--cobalt)}
+
+/* hero */
+.hero{position:relative;padding:3rem 0 7rem;min-height:82vh}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,11.5vw,10.5rem);line-height:.92;letter-spacing:-.03em;position:relative;z-index:2}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){margin-left:clamp(2rem,16vw,15rem)}
+.hero .role{position:relative;z-index:2;max-width:25rem;margin:2.4rem 0 0 clamp(0rem,44vw,36rem);font-size:1.15rem}
+.note{font-family:var(--hand);font-size:1.7rem;line-height:1.1;color:var(--cobalt);display:inline-block;transform:rotate(-4deg)}
+.hero .note{position:absolute;z-index:3;right:4vw;top:2rem;max-width:12rem;transform:rotate(5deg)}
+.shape{position:absolute;z-index:1;will-change:transform}
+.s1{width:min(46vw,520px);right:-6vw;top:5rem;animation:settle 1.3s cubic-bezier(.2,.8,.2,1) both}
+.s2{width:min(24vw,250px);left:38vw;bottom:2rem;animation:settle 1.3s .15s cubic-bezier(.2,.8,.2,1) both}
+.s3{width:min(15vw,150px);left:2vw;bottom:6rem;animation:settle 1.3s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes settle{from{transform:translateY(-40px) rotate(-14deg) scale(.88);opacity:0}to{transform:none;opacity:1}}
+
+/* sections */
+section{padding:5.5rem 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+
+/* à propos */
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start}
+.about h2{transform:rotate(-1.5deg)}
+.about p+p{margin-top:1.1rem}
+.about p{max-width:36rem}
+.about .lead{font-family:var(--serif);font-size:1.5rem;line-height:1.3}
+.facts{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.facts li{list-style:none;background:var(--butter);padding:.35rem .9rem;border-radius:999px 14px 999px 14px}
+.facts li:nth-child(even){background:var(--blush);border-radius:14px 999px 14px 999px}
+
+/* projets */
+.work{background:var(--ink);color:var(--white);padding-bottom:7rem}
+.work h2{margin-bottom:4rem}
+.project{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:center;margin-bottom:6rem}
+.project:last-child{margin-bottom:0}
+.project .art{position:relative}
+.project .art svg{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.project:hover .art svg{transform:rotate(-3deg) scale(1.03)}
+.project .art .note{position:absolute;color:var(--butter)}
+.project .txt{position:relative}
+.project h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.05;margin-bottom:.9rem}
+.project p{max-width:30rem;color:#D9D5DC}
+.tags{margin-top:1.1rem;font-size:.95rem;color:var(--blush)}
+.project a.more{display:inline-block;margin-top:1.2rem;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--butter)}
+.p1 .art{grid-column:1/8}.p1 .txt{grid-column:8/13;padding-top:5rem}
+.p2 .art{grid-column:7/13;grid-row:1}.p2 .txt{grid-column:2/7;grid-row:1}
+.p3 .art{grid-column:2/7}.p3 .txt{grid-column:7/12;padding-top:3rem}
+.p1 .art .note{right:4%;top:-1.4rem;transform:rotate(6deg)}
+.p3 .art .note{left:6%;bottom:-1.6rem;transform:rotate(-5deg)}
+
+/* parcours */
+.path{display:grid;grid-template-columns:1fr 2fr;gap:4rem}
+.path h2{position:sticky;top:2rem;align-self:start}
+.timeline{position:relative;padding-left:3.2rem}
+.timeline svg.line{position:absolute;left:0;top:0;width:24px;height:100%}
+.job{position:relative;padding-bottom:3rem}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-3.2rem;top:.55rem;width:20px;height:20px;background:var(--cobalt);border-radius:60% 40% 55% 45%}
+.job:nth-child(2)::before{background:var(--blush)}
+.job:nth-child(3)::before{background:var(--butter)}
+.job time{font-family:var(--hand);font-size:1.5rem;color:var(--cobalt)}
+.job h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.2}
+.job .where{font-weight:500;margin-bottom:.5rem}
+.job p{max-width:34rem}
+.skills{margin-top:4rem;padding-top:2rem;border-top:3px dotted var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem 2rem}
+.skills h4{font-family:var(--serif);font-weight:400;font-size:1.2rem;margin-bottom:.3rem}
+
+/* contact */
+.contact{background:var(--cobalt);color:var(--white);padding:6rem 0 3rem;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(2.4rem,7vw,6rem);max-width:12ch}
+.contact a.mail{display:inline-block;margin-top:2.4rem;font-family:var(--serif);font-size:clamp(1.3rem,3.4vw,2.5rem);text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:var(--butter);word-break:break-word}
+.contact .links{margin-top:1.6rem;display:flex;gap:1.6rem;flex-wrap:wrap;font-weight:500}
+.contact .blob{position:absolute;right:-5vw;bottom:-4rem;width:min(38vw,420px);opacity:.95}
+footer{margin-top:5rem;font-size:.9rem;opacity:.8;position:relative}
+
+@media (max-width:820px){
+  header nav{gap:1rem;font-size:.95rem}
+  .hero{padding-bottom:4rem;min-height:0}
+  .hero .role{margin-left:0}
+  .hero .note{position:static;display:block;margin-top:1.5rem}
+  .s1{width:60vw;top:9rem;opacity:.9}.s2{left:50vw;bottom:0;width:30vw}.s3{display:none}
+  .about,.path{grid-template-columns:1fr;gap:2rem}
+  .path h2{position:static}
+  .project{display:block}
+  .project .txt{padding-top:1.6rem!important}
+  .contact .blob{opacity:.35}
+}
+@media (prefers-reduced-motion:reduce){
+  .shape{animation:none!important}
+  .project .art svg{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="mark" href="#top">[Votre nom]</a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- À MODIFIER : votre nom et votre métier -->
+  <div class="hero" id="top">
+    <h1><span>[Prénom]</span><span>[Nom]</span></h1>
+    <p class="role">[Votre métier], avec [X] ans d’expérience. J’aide [type de clients] à [ce que vous leur apportez].</p>
+    <span class="note">disponible pour de nouveaux projets</span>
+
+    <!-- formes organiques découpées -->
+    <svg class="shape s1" viewBox="0 0 400 400" aria-hidden="true"><path fill="#F1B9A8" d="M312 46c52 28 84 92 72 150-12 60-66 98-112 137-47 40-102 71-155 52C64 366 28 300 22 238 15 170 38 96 98 60c58-35 164-44 214-14z"/></svg>
+    <svg class="shape s2" viewBox="0 0 200 200" aria-hidden="true"><path fill="#2F3BDB" d="M101 8c46-6 88 30 93 76 5 49-27 100-76 108C70 200 20 168 9 120 0 72 40 14 101 8z"/></svg>
+    <svg class="shape s3" viewBox="0 0 120 120" aria-hidden="true"><path fill="#F2D45C" d="M62 4c34 2 58 34 52 66-6 34-40 52-70 44C14 106 0 74 8 46 15 20 38 2 62 4z"/></svg>
+  </div>
+
+  <!-- À MODIFIER : texte de présentation -->
+  <section class="about" aria-labelledby="apropos">
+    <h2 id="apropos">Un peu de contexte</h2>
+    <div>
+      <p class="lead">[Une phrase qui résume ce qui vous distingue, votre approche ou ce qui vous motive.]</p>
+      <p>[Deux ou trois phrases sur votre parcours : d’où vous venez, ce que vous avez appris, le type de travail que vous aimez faire.]</p>
+      <p>[Une phrase sur ce que vous cherchez aujourd’hui : un poste, des missions, des collaborations.]</p>
+      <ul class="facts">
+        <li>[Ville ou pays]</li>
+        <li>[Langue 1]</li>
+        <li>[Langue 2]</li>
+        <li>[Spécialité]</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- À MODIFIER : vos projets (3 par défaut, vous pouvez copier-coller un bloc <article> pour en ajouter) -->
+<section class="work" id="projets" aria-labelledby="t-projets">
+  <div class="wrap">
+    <h2 id="t-projets">Réalisations choisies</h2>
+
+    <article class="project p1">
+      <div class="art">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Illustration du projet 1">
+          <path fill="#F1B9A8" d="M70 60c80-50 280-40 380 0 80 36 90 150 40 220-60 84-250 120-350 80C50 330-10 130 70 60z"/>
+          <path fill="#2F3BDB" d="M170 130c60-40 160-20 190 30 30 52-10 120-80 130-70 10-150-30-150-90 0-30 10-55 40-70z"/>
+          <circle cx="400" cy="120" r="34" fill="#F2D45C"/>
+        </svg>
+        <span class="note">projet phare</span>
+      </div>
+      <div class="txt">
+        <h3>[Titre du projet 1]</h3>
+        <p>[Contexte en une phrase, ce que vous avez fait, et le résultat obtenu. Un chiffre concret est toujours bienvenu.]</p>
+        <p class="tags">[Rôle] / [Outils] / [Année]</p>
+        <a class="more" href="#">Voir le projet</a>
+      </div>
+    </article>
+
+    <article class="project p2">
+      <div class="art">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Illustration du projet 2">
+          <path fill="#F2D45C" d="M90 90c70-70 300-60 370 10 60 60 40 180-30 230-80 56-260 50-340-10C10 260 10 150 90 90z"/>
+          <path fill="#2B1B2E" d="M250 70c70 0 130 60 120 130-10 70-90 110-160 90-60-18-90-90-60-140 20-50 60-80 100-80z"/>
+          <path fill="#F1B9A8" d="M380 250c40 0 70 30 60 64-10 34-50 44-80 30-30-14-40-50-20-72 10-12 24-22 40-22z"/>
+        </svg>
+      </div>
+      <div class="txt">
+        <h3>[Titre du projet 2]</h3>
+        <p>[Décrivez le problème de départ, votre solution et ce qu’elle a changé.]</p>
+        <p class="tags">[Rôle] / [Outils] / [Année]</p>
+        <a class="more" href="#">Voir le projet</a>
+      </div>
+    </article>
+
+    <article class="project p3">
+      <div class="art">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Illustration du projet 3">
+          <path fill="#2F3BDB" d="M60 120C100 30 300 10 410 50c100 38 130 160 70 240-60 80-230 110-330 60C50 300 20 190 60 120z"/>
+          <path fill="#DDE3D5" d="M200 110c60-20 140 0 150 60 10 60-40 110-100 110-60 0-110-50-100-100 4-34 20-60 50-70z"/>
+          <path fill="#F1B9A8" d="M370 90l60 26-30 60-60-26z"/>
+        </svg>
+        <span class="note">à lire en détail</span>
+      </div>
+      <div class="txt">
+        <h3>[Titre du projet 3]</h3>
+        <p>[Une dernière réalisation qui montre une autre facette de votre travail.]</p>
+        <p class="tags">[Rôle] / [Outils] / [Année]</p>
+        <a class="more" href="#">Voir le projet</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- À MODIFIER : votre parcours, du plus récent au plus ancien -->
+  <section class="path" id="parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours">Parcours</h2>
+    <div>
+      <div class="timeline">
+        <svg class="line" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C20 20 0 30 10 50 C20 70 2 80 10 100" fill="none" stroke="#2B1B2E" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+
+        <div class="job">
+          <time>[2022 à aujourd’hui]</time>
+          <h3>[Intitulé du poste]</h3>
+          <p class="where">[Entreprise], [Ville]</p>
+          <p>[Vos missions principales et votre plus belle réussite dans ce poste.]</p>
+        </div>
+        <div class="job">
+          <time>[2018 à 2022]</time>
+          <h3>[Intitulé du poste]</h3>
+          <p class="where">[Entreprise], [Ville]</p>
+          <p>[Vos missions principales et ce que ce poste vous a appris.]</p>
+        </div>
+        <div class="job">
+          <time>[2014 à 2018]</time>
+          <h3>[Diplôme ou premier poste]</h3>
+          <p class="where">[École ou entreprise], [Ville]</p>
+          <p>[Une ligne sur ce qui a lancé votre parcours.]</p>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div><h4>[Compétence 1]</h4><p>[Détail en quelques mots]</p></div>
+        <div><h4>[Compétence 2]</h4><p>[Détail en quelques mots]</p></div>
+        <div><h4>[Compétence 3]</h4><p>[Détail en quelques mots]</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- À MODIFIER : votre adresse e-mail et vos liens -->
+<section class="contact" id="contact" aria-labelledby="t-contact">
+  <svg class="blob" viewBox="0 0 400 400" aria-hidden="true"><path fill="#F2D45C" d="M300 40c60 30 90 100 70 170-20 66-90 110-160 120-70 10-150-30-170-100C20 160 70 80 140 50c50-22 110-34 160-10z"/></svg>
+  <div class="wrap" style="position:relative">
+    <h2 id="t-contact">Travaillons ensemble.</h2>
+    <a class="mail" href="mailto:votre.email@exemple.com">votre.email@exemple.com</a>
+    <div class="links">
+      <a href="#">LinkedIn</a>
+      <a href="#">[Autre lien]</a>
+      <a href="#">Télécharger mon CV</a>
+    </div>
+    <footer>© 2026 [Votre nom]</footer>
+  </div>
+</section>
+
+</body>
+</html>
